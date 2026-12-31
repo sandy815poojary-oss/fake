@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cartoon Identifier AI - Upload any cartoon or animated character image and instantly identify who they are with Google Gemini AI.">
+    <title>Cartoon Identifier AI — Discover Any Cartoon Character</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Ambient Background Orbs -->
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo" aria-label="Cartoon Identifier AI Home">
+                <span class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Cartoon Identifier <span class="logo-badge">AI</span></span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark and light mode" title="Toggle theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero & Upload Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-pill">
+                    <span class="pulse-dot"></span>
+                    Powered by Google Gemini Vision AI
+                </div>
+                <h1 class="hero-title">Discover Any Cartoon Character with AI</h1>
+                <p class="hero-subtitle">
+                    Upload your favourite cartoon image and instantly discover who the character is, where they come from and their amazing details.
+                </p>
+
+                <!-- Upload Card -->
+                <div class="upload-card glass-card">
+                    <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+
+                    <!-- Dropzone State -->
+                    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload cartoon image by dragging and dropping or clicking to browse">
+                        <div class="dropzone-glow" aria-hidden="true"></div>
+                        <div class="dropzone-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h2 class="dropzone-title">Drag &amp; drop your cartoon image here</h2>
+                        <p class="dropzone-desc">Supports JPG, JPEG, PNG, and WEBP up to 12 MB</p>
+                        <button type="button" id="browse-btn" class="btn btn-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            Browse Files
+                        </button>
+                    </div>
+
+                    <!-- Preview State -->
+                    <div id="preview-container" class="preview-container hidden">
+                        <div class="preview-image-wrapper">
+                            <img id="image-preview" src="" alt="Uploaded cartoon character preview">
+                            <div class="preview-overlay-actions">
+                                <button type="button" id="replace-btn" class="btn-chip" title="Replace image">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                    </svg>
+                                    Replace
+                                </button>
+                                <button type="button" id="remove-btn" class="btn-chip btn-chip-danger" title="Remove image">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                        <path d="M10 11v6"></path>
+                                        <path d="M14 11v6"></path>
+                                    </svg>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                        <div class="preview-meta">
+                            <span id="file-name" class="file-name">image.png</span>
+                            <span id="file-size" class="file-size">0 MB</span>
+                        </div>
+                    </div>
+
+                    <!-- Inline Error Alert -->
+                    <div id="error-alert" class="alert alert-error hidden" role="alert">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span id="error-message">Something went wrong.</span>
+                    </div>
+
+                    <!-- Progress & Loading State -->
+                    <div id="loading-panel" class="loading-panel hidden" aria-live="polite">
+                        <div class="spinner-ring"></div>
+                        <p id="loading-status" class="loading-status">Analyzing character with AI...</p>
+                        <div class="progress-track">
+                            <div id="progress-bar" class="progress-bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action Button -->
+                    <div class="upload-actions">
+                        <button type="button" id="identify-btn" class="btn btn-primary btn-lg" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+                            </svg>
+                            Identify Cartoon Character
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section hidden">
+            <div class="container">
+                <div class="result-shell glass-card">
+                    <div class="result-top-bar">
+                        <div>
+                            <span class="section-tag">AI Identification Result</span>
+                            <h2 id="result-heading" class="result-heading">Character Profile</h2>
+                        </div>
+                        <div class="result-top-actions">
+                            <button type="button" id="copy-results-btn" class="btn btn-secondary btn-sm">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy Results
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="result-layout">
+                        <div class="result-image-col">
+                            <div class="result-image-card">
+                                <img id="result-image" src="" alt="Uploaded cartoon image">
+                                <div id="result-image-meta" class="result-image-meta"></div>
+                            </div>
+                        </div>
+
+                        <div id="characters-container" class="result-details-col">
+                            <!-- Populated dynamically by script.js -->
+                        </div>
+                    </div>
+
+                    <div class="result-bottom-actions">
+                        <button type="button" id="identify-another-btn" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+                            </svg>
+                            Identify Another Character
+                        </button>
+                        <button type="button" id="upload-another-btn" class="btn btn-secondary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            Upload Another Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Features</span>
+                    <h2 class="section-title">Built for Accuracy, Speed &amp; Privacy</h2>
+                    <p class="section-subtitle">Everything you need to identify animated characters from classic cartoons, modern films, and anime.</p>
+                </div>
+                <div class="grid-3">
+                    <article class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3>Vision AI Recognition</h3>
+                        <p>Powered by Google Gemini multimodal vision to accurately recognize characters across 2D, 3D, and anime art styles.</p>
+                    </article>
+
+                    <article class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>Multi-Character Detection</h3>
+                        <p>Spot more than one character in a scene? Our AI identifies each main visible character with separate profile cards.</p>
+                    </article>
+
+                    <article class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <h3>Privacy-First Processing</h3>
+                        <p>Images are validated in memory, stripped of EXIF and GPS metadata, and never permanently saved on our servers.</p>
+                    </article>
+
+                    <article class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <h3>Smart Image Optimization</h3>
+                        <p>Automatic EXIF orientation correction, smart resizing up to 1024px, and JPEG conversion for fast AI analysis.</p>
+                    </article>
+
+                    <article class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                        </div>
+                        <h3>Rich Character Lore</h3>
+                        <p>Get series &amp; movie origins, personality traits, special abilities, visual appearance notes, and fun trivia.</p>
+                    </article>
+
+                    <article class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Honest Confidence</h3>
+                        <p>If a character cannot be identified reliably, the AI clearly reports "Character not identified" instead of guessing.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">How It Works</span>
+                    <h2 class="section-title">Three Simple Steps to Identify</h2>
+                    <p class="section-subtitle">From upload to full character profile in seconds.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="step-card glass-card">
+                        <span class="step-number">01</span>
+                        <h3>Upload Your Image</h3>
+                        <p>Drag and drop or browse any JPG, JPEG, PNG, or WEBP cartoon screenshot up to 12 MB.</p>
+                    </div>
+                    <div class="step-card glass-card">
+                        <span class="step-number">02</span>
+                        <h3>Secure AI Analysis</h3>
+                        <p>Pillow validates, rotates, resizes, and strips metadata in memory before sending to Google Gemini.</p>
+                    </div>
+                    <div class="step-card glass-card">
+                        <span class="step-number">03</span>
+                        <h3>Explore Character Details</h3>
+                        <p>View the character's name, show, personality, powers, appearance, and interesting facts instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="content-section">
+            <div class="container">
+                <div class="about-card glass-card">
+                    <div class="about-content">
+                        <span class="section-tag">About</span>
+                        <h2 class="section-title">Why Cartoon Identifier AI?</h2>
+                        <p>
+                            Whether you spotted a nostalgic Saturday morning cartoon character, a side character in an animated film, or an anime hero from a screenshot, Cartoon Identifier AI helps you uncover their story in seconds.
+                        </p>
+                        <p>
+                            Built with Python Flask, Pillow, and the official Google GenAI SDK, our platform combines clean SaaS design with strict privacy practices—never storing your images on disk.
+                        </p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-box">
+                            <span class="stat-value">4</span>
+                            <span class="stat-label">Supported Formats</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">12 MB</span>
+                            <span class="stat-label">Max Upload Size</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">0</span>
+                            <span class="stat-label">Images Stored</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="content-section">
+            <div class="container">
+                <div class="contact-card glass-card">
+                    <span class="section-tag">Contact</span>
+                    <h2 class="section-title">Have Questions or Feedback?</h2>
+                    <p class="section-subtitle">
+                        Reach out to our team for API support, feature requests, or partnership inquiries.
+                    </p>
+                    <div class="contact-actions">
+                        <a href="mailto:support@cartoonidentifier.ai" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            support@cartoonidentifier.ai
+                        </a>
+                        <a href="#home" class="btn btn-secondary">Back to Identifier</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span class="logo-text">Cartoon Identifier <span class="logo-badge">AI</span></span>
+                <p>Instant AI-powered cartoon character recognition. Images are processed in memory and never permanently stored.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Cartoon Identifier AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
